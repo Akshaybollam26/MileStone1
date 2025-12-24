@@ -1,0 +1,2 @@
+ID,SalesOrderID,salesOrg,SoldToParty,netValue,currency,approvalStatus,approvalComment,createdAt,createdBy,modifiedAt,modifiedBy
+321da863-5490-4e9b-81df-0350ef456bb4, 2, 1710, 17100003, 17100003, INR, Pending, Created, 2025-12-20T06:23:52.565Z, anonymous, 2025-12-20T06:23:52.565Z, anonymous

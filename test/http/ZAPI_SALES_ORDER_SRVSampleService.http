@@ -1,0 +1,133 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### A_SalesOrder
+# @name A_SalesOrder_GET
+GET {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrder(0005000698)
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_SalesOrder
+# @name A_SalesOrder_POST
+POST {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrder
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "SalesOrder": "er-1110916",
+  "SalesOrderType": "0916",
+  "SalesOrganization": "0916",
+  "DistributionChannel": "16",
+  "OrganizationDivision": "16",
+  "SoldToParty": "ty-1110916",
+  "PurchaseOrderByCustomer": "PurchaseOrderByCustomer-1110916",
+  "SalesDocApprovalStatus": "6"
+}
+
+
+### A_SalesOrder
+# @name A_SalesOrder_PATCH
+PATCH {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrder(0005000698)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "SalesOrder": "0005000698",
+  "SalesOrderType": "OR",
+  "SalesOrganization": "1710",
+  "DistributionChannel": "10",
+  "OrganizationDivision": "00",
+  "SoldToParty": "17100003",
+  "PurchaseOrderByCustomer": "XYZ",
+  "to_Item": {
+    "results": [
+      {
+        "Material": "TG11",
+        "RequestedQuantity": "5",
+        "RequestedQuantityUnit": "PC"
+      },
+      {
+        "Material": "TG12",
+        "RequestedQuantity": "5",
+        "RequestedQuantityUnit": "PC"
+      },
+      {
+        "Material": "TG12",
+        "RequestedQuantity": "10",
+        "RequestedQuantityUnit": "PC"
+
+      }
+    ]
+  }
+}
+
+### A_SalesOrder
+# @name A_SalesOrder_DELETE
+DELETE {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrder/er-1110916
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### SalesOrderApproval
+# @name SalesOrderApproval_GET
+GET {{server}}/odata/v4/zapi-sales-order-srvsample/SalesOrderApproval
+Authorization: Basic {{username}}:{{password}}
+
+
+### SalesOrderApproval
+# @name SalesOrderApproval_POST
+POST {{server}}/odata/v4/zapi-sales-order-srvsample/SalesOrderApproval
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "28793096-8d94-4d04-8913-a5ab548bb329",
+  "SalesOrderID": "ID-2879309",
+  "salesOrg": "09",
+  "SoldToParty": "SoldToParty-2879309",
+  "netValue": 16,
+  "currency": "09",
+  "approvalStatus": "Pending",
+  "approvalComment": "approvalComment-2879309",
+  "assoc": {
+    "SalesOrder": "er-1110916"
+  },
+  "createdAt": "2019-05-07T00:00:00.000Z",
+  "createdBy": "createdBy.1ppot@example.org",
+  "modifiedAt": "2018-12-30T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.1ppot@example.com"
+}
+
+
+### SalesOrderApproval
+# @name SalesOrderApproval_PATCH
+PATCH {{server}}/odata/v4/zapi-sales-order-srvsample/SalesOrderApproval/28793096-8d94-4d04-8913-a5ab548bb329
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "28793096-8d94-4d04-8913-a5ab548bb329",
+  "SalesOrderID": "ID-2879309",
+  "salesOrg": "09",
+  "SoldToParty": "SoldToParty-2879309",
+  "netValue": 16,
+  "currency": "09",
+  "approvalStatus": "Pending",
+  "approvalComment": "approvalComment-2879309",
+  "assoc": {
+    "SalesOrder": "er-1110916"
+  },
+  "createdAt": "2019-05-07T00:00:00.000Z",
+  "createdBy": "createdBy.1ppot@example.org",
+  "modifiedAt": "2018-12-30T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.1ppot@example.com"
+}
+
+
+### SalesOrderApproval
+# @name SalesOrderApproval_DELETE
+DELETE {{server}}/odata/v4/zapi-sales-order-srvsample/SalesOrderApproval/28793096-8d94-4d04-8913-a5ab548bb329
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
